@@ -29,7 +29,7 @@ endpoint('T-AUTH-02', 'POST /auth/refresh', () => {
     (await anon.api.auth.refresh({ refresh_token: 'abc' })).expectError(401, 'invalid_grant');
   });
 
-  testCase('I3', 'an access token instead of a refresh token', { knownIssue: 'F-02' }, async ({ scope, anon }) => {
+  testCase('I3', 'an access token instead of a refresh token', async ({ scope, anon }) => {
     const fresh = await scope.user();
     (await anon.api.auth.refresh({ refresh_token: fresh.token })).expectError(401, 'invalid_grant');
   });

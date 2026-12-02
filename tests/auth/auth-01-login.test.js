@@ -19,18 +19,13 @@ endpoint('T-AUTH-01', 'POST /auth/login', () => {
     assert.ok(res.json.refresh_token, 'refresh_token must not be empty');
   });
 
-  // The design's H1 also names refresh_expires_in; it is checked on its own so F-01 fails one case.
-  testCase(
-    'H1b',
-    "the refresh token's lifetime is refresh_expires_in, 14 days",
-    { knownIssue: 'F-01' },
-    async (ctx) => {
-      const fresh = await ctx.scope.user();
-      const res = await ctx.anon.api.auth.login({ username: fresh.username, password: ctx.pw });
-      res.expectStatus(200);
-      assert.equal(res.json.refresh_expires_in, REFRESH_TTL_S, 'refresh_expires_in');
-    },
-  );
+  // The design's H1 also names refresh_expires_in; it is checked as a case of its own.
+  testCase('H1b', "the refresh token's lifetime is refresh_expires_in, 14 days", async (ctx) => {
+    const fresh = await ctx.scope.user();
+    const res = await ctx.anon.api.auth.login({ username: fresh.username, password: ctx.pw });
+    res.expectStatus(200);
+    assert.equal(res.json.refresh_expires_in, REFRESH_TTL_S, 'refresh_expires_in');
+  });
 
   testCase('H2', 'log in with the email', async ({ scope, anon, pw }) => {
     const fresh = await scope.user();

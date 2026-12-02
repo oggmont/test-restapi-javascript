@@ -47,7 +47,7 @@ endpoint('T-COL-01', 'GET /playlists/{id}/collaborators', () => {
     assert.deepEqual((await owner.api.collaborators.list(plPrivate.id)).expectStatus(200).json.items, []);
   });
 
-  testCase('U1', 'no token', { knownIssue: 'F-06' }, async ({ anon, plShared }) => {
+  testCase('U1', 'no token', async ({ anon, plShared }) => {
     (await anon.api.collaborators.list(plShared.id)).expectError(401, 'unauthorized');
   });
 });
@@ -180,10 +180,10 @@ endpoint('T-COL-03', 'DELETE /playlists/{id}/collaborators/{username}', () => {
     (await owner.api.collaborators.remove(playlist.id, missing)).expectError(404, 'not_found');
   });
 
-  // Q-T-04: the design expects 404 until the contract says otherwise.
-  testCase('N1b', "the user isn't a collaborator", { knownIssue: 'F-07' }, async ({ scope, owner, stranger }) => {
+  // Q-T-04, answered: like the other idempotent deletes, nothing to remove is 204.
+  testCase('N1b', "the user isn't a collaborator", async ({ scope, owner, stranger }) => {
     const playlist = await scope.sharedPlaylist();
-    (await owner.api.collaborators.remove(playlist.id, stranger.username)).expectError(404);
+    (await owner.api.collaborators.remove(playlist.id, stranger.username)).expectStatus(204);
   });
 
   testCase('N2', 'stranger, private', async ({ scope, stranger, viewer }) => {

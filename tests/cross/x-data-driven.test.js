@@ -53,7 +53,7 @@ describe('X-08 paging rules on every paged list', () => {
         (await fetchPage(ctx, list, query)).expectError(422, 'validation_failed');
       });
     }
-    crossCase('X-08', `limit=abc → 400 · ${list.name}`, { knownIssue: 'F-03' }, async (ctx) => {
+    crossCase('X-08', `limit=abc → 400 · ${list.name}`, async (ctx) => {
       (await fetchPage(ctx, list, 'limit=abc')).expectError(400);
     });
   }

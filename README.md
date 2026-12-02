@@ -4,7 +4,7 @@ Automated tests of the **Runlist REST API** ([restapi-spring-runlist](https://gi
 
 The cases are the ones of [API-Test-Design.md](https://github.com/oggmont/design-system-runlist/blob/main/API-Test-Design.md): every endpoint's happy path and its unauthenticated, invalid, empty, not-found, forbidden, precondition, conflict and limit cases, plus the cross-cutting tests. **All 536 design cases are traced** ([docs/COVERAGE.md](docs/COVERAGE.md)): 533 automated and 3 skipped on purpose, because the current seed can't reach them (Q-T-06, Q-T-07). The data-driven cross-cutting cases expand to **747 tests** in all.
 
-The sibling suites test the same design: [test-restapi-python](https://github.com/oggmont/test-restapi-python) (pytest + Tavern) and [test-restapi-java](https://github.com/oggmont/test-restapi-java) (JUnit + REST Assured). They share the JSON Schemas and the finding IDs.
+The sibling suites test the same design: [test-restapi-python](https://github.com/oggmont/test-restapi-python) (pytest + Tavern) [test-restapi-java](https://github.com/oggmont/test-restapi-java) (JUnit + REST Assured), [test-restapi-robot](https://github.com/oggmont/test-restapi-robot) (Robot Framework) and [test-restapi-postman](https://github.com/oggmont/test-restapi-postman) (a happy-path Postman collection). The first three share the JSON Schemas and the finding IDs.
 
 > **Dev only.** The suite refuses to start unless `BASE_URL` points at the local Docker stack (`localhost`). prod (GCP) is never touched; the GitHub workflow builds a throwaway stack inside its runner.
 
@@ -42,7 +42,7 @@ make help                        # everything
 - **JSON Schema** (draft 2020-12) for every response shape, shared with the sibling suites.
 - **Self-cleaning data**: each case runs in a scope (`AsyncLocalStorage`) that sees every `201` and deletes what was created, even what the API should have refused. A ledger catches crashed processes. One set of fixture users per run, created by node:test's global setup.
 - **Native tags** from the design's case IDs (area, category, priority), selected with node:test's tag filter.
-- **Known API differences** as strict expected failures, documented in [docs/FINDINGS.md](docs/FINDINGS.md): 10 findings, the same as the sibling suites.
+- **Known API differences** as strict expected failures, documented in [docs/FINDINGS.md](docs/FINDINGS.md): 10 found, the same as the sibling suites; 9 since fixed, 1 open.
 - **Reports**: spec in the terminal, JUnit XML, and Allure 3 through a custom node:test reporter, plus a Markdown summary and quality gate.
 
 ## Documentation

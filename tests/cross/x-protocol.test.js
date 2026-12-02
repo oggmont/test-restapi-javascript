@@ -56,11 +56,11 @@ crossCase('X-11', "CORS, the UI's origin is allowed (SEC-02)", { p3: true }, asy
     .expectHeaderContains('access-control-allow-methods', 'POST');
 });
 
-// The contract check on every response flags the plain-text body: that's F-05.
+// The contract check on every response also checks the refusal's error envelope.
 crossCase(
   'X-11b',
   'CORS, another origin: no Access-Control-Allow-Origin, an error envelope',
-  { p3: true, knownIssue: 'F-05' },
+  { p3: true },
   async ({ anon }) => {
     const res = await anon.request('OPTIONS', '/playlists', {
       headers: { Origin: 'https://evil.example', 'Access-Control-Request-Method': 'POST' },

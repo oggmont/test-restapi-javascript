@@ -143,7 +143,7 @@ endpoint('T-FOL-07', 'GET /me/following/artists', () => {
 });
 
 endpoint('T-FOL-08', 'GET /me/following/playlists', () => {
-  testCase('H1', 'favorites, oldest first by default', { knownIssue: 'F-08' }, async ({ scope }) => {
+  testCase('H1', 'favorites, oldest first by default', async ({ scope }) => {
     const { user } = await scope.favoritedInOrder('c', 'A', 'b');
     const page = (await user.api.follows.playlists()).expectStatus(200).expectSchema('followed-playlist-page').json;
     assert.ok(page.items.length <= 5, 'at most 5 items');

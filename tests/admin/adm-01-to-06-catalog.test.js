@@ -192,8 +192,8 @@ endpoint('T-ADM-03', 'POST /admin/albums', () => {
     assertIncludes(album.genres, 'Rock', 'genres');
   });
 
-  // Every negative body is otherwise valid, with exactly one thing wrong (docs/FINDINGS.md, F-09).
-  testCase('I1', 'two primary genres', { knownIssue: 'F-10' }, async (ctx) => {
+  // Every negative body is otherwise valid, with exactly one thing wrong.
+  testCase('I1', 'two primary genres', async (ctx) => {
     const artist = await adminArtist(ctx);
     const genres = [
       { genre_id: ctx.catalog.genreId, is_primary: true },
@@ -216,7 +216,7 @@ endpoint('T-ADM-03', 'POST /admin/albums', () => {
     (await (await ctx.admin()).api.admin.createAlbum(body)).expectError(422);
   });
 
-  testCase('I4', "release_year doesn't match release_date", { knownIssue: 'F-09' }, async (ctx) => {
+  testCase('I4', "release_year doesn't match release_date", async (ctx) => {
     const artist = await adminArtist(ctx);
     (await (await ctx.admin()).api.admin.createAlbum(albumBody(artist.id, ctx, { release_year: 1999 }))).expectError(
       422,

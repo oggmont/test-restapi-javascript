@@ -1,0 +1,37 @@
+{
+  "name": "test-restapi-javascript",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated tests of the Runlist REST API with Node.js built-ins: node:test, fetch and node:assert, plus JSON Schema (Ajv). Dev stack only.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:smoke": "TAGS=p1 node scripts/run-tests.js",
+    "test:regression": "TAGS='p1 or p2' node scripts/run-tests.js",
+    "test:green": "TAGS='not known-issue' node scripts/run-tests.js",
+    "test:full": "ADMIN=1 node scripts/run-tests.js",
+    "test:framework": "node --test --test-reporter=spec \"tests/framework/**/*.test.js\"",
+    "rerun": "RERUN=1 node scripts/run-tests.js",
+    "summary": "node scripts/summary.js",
+    "coverage": "node scripts/coverage.js --write docs/COVERAGE.md",
+    "report": "npx --yes allure@3 generate reports/allure-results",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix ."
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1"
+  }
+}

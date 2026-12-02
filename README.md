@@ -4,7 +4,7 @@ Automated tests of the **Runlist REST API** ([restapi-spring-runlist](https://gi
 
 The cases are the ones of [API-Test-Design.md](https://github.com/oggmont/design-system-runlist/blob/main/API-Test-Design.md): every endpoint's happy path and its unauthenticated, invalid, empty, not-found, forbidden, precondition, conflict and limit cases, plus the cross-cutting tests. **All 536 design cases are traced** ([docs/COVERAGE.md](docs/COVERAGE.md)): 533 automated and 3 skipped on purpose, because the current seed can't reach them (Q-T-06, Q-T-07). The data-driven cross-cutting cases expand to **747 tests** in all.
 
-The sibling suites test the same design: [test-restapi-python](https://github.com/oggmont/test-restapi-python) (pytest + Tavern) [test-restapi-java](https://github.com/oggmont/test-restapi-java) (JUnit + REST Assured), [test-restapi-robot](https://github.com/oggmont/test-restapi-robot) (Robot Framework) and [test-restapi-postman](https://github.com/oggmont/test-restapi-postman) (a happy-path Postman collection). The first three share the JSON Schemas and the finding IDs.
+The sibling suites test the same design: [test-restapi-python](https://github.com/oggmont/test-restapi-python) (pytest + Tavern), [test-restapi-java](https://github.com/oggmont/test-restapi-java) (JUnit + REST Assured), [test-restapi-robot](https://github.com/oggmont/test-restapi-robot) (Robot Framework) and [test-restapi-postman](https://github.com/oggmont/test-restapi-postman) (a happy-path Postman collection). The first three share the JSON Schemas and the finding IDs.
 
 > **Dev only.** The suite refuses to start unless `BASE_URL` points at the local Docker stack (`localhost`). prod (GCP) is never touched; the GitHub workflow builds a throwaway stack inside its runner.
 
